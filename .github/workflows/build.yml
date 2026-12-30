@@ -1,4 +1,4 @@
-name: Build iOS Mod
+name: Build Custom Gauntlets
 
 on:
   workflow_dispatch:
@@ -13,9 +13,10 @@ jobs:
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
+          sdk: given
           target: iOS
 
       - uses: actions/upload-artifact@v4
         with:
-          name: CustomGauntlets
+          name: CustomGauntlets-iOS
           path: ${{ steps.build.outputs.build-output }}
