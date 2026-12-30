@@ -14,3 +14,10 @@ jobs:
         with:
           sdk: latest
           target: iOS
+
+      - name: Upload Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: CustomGauntlets-iOS
+          path: "**/*.geode"
+          if-no-files-found: error
