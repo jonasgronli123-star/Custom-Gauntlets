@@ -11,12 +11,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: geode-sdk/build-geode-mod@main
-        id: build
         with:
-          sdk: given
+          sdk: latest
           target: iOS
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CustomGauntlets-iOS
-          path: ${{ steps.build.outputs.build-output }}
