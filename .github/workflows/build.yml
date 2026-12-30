@@ -1,1 +1,21 @@
-.
+name: Build iOS Mod
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: iOS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CustomGauntlets
+          path: ${{ steps.build.outputs.build-output }}
